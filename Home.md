@@ -1,3 +1,3 @@
 Welcome to the cabfixer wiki!
 
-[Project Requirements](/ProjectRequirements)
+[Project Requirements](/California-QSO-Party/cabfixer/wiki/Project-Requirements)
