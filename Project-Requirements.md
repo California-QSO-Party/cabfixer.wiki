@@ -11,7 +11,9 @@ This would run read in all the files ending in ".log" and apply the transformati
 If it's run in a directory where the matching files are N6DE.log, NS6T.log, and W1AW.log. This would produce N6DE.xcbr, NS6T.xcbr, and W1AW.xcbr. If the directory already contained NS6T.xcbr, it would convert N6DE.log and then fail before overwriting NS6T.xcbr unless the command line -f/--force was specified.
 
 When converting a single file, you can specify the output filename:
+```
 $ cabfixer --output NS6T.extended_cabrillo NS6T.log
+```
 This would write NS6T.extended_cabrillo assuming it doesn't already exist.
 
 The --inplace command line flag would request overwriting the input file with the output file.
@@ -32,11 +34,11 @@ Eventually, we want to perform some transformations on the header to convert eve
 The goal of the program is to figure out the table structure and where field breaks occur. The recommended approach is the one here: https://medium.com/dsmli/extracting-tables-from-plain-text-files-statistically-with-numpy-72c1363cf287
 X-QSO: lines will need some kind of hack to work. Typicaly hams will simply insert "X-" in front of a QSO: line to "comment it out" for various reasons. This means that all the columns are shifted right by two.
 Here is an example:
-
+```
 QSO: 3525 CW 2016-01-10 1507 G9XYZ 599 005 M9XSV 599 005
 X-QSO: 7021 CW 2016-01-10 1508 G9XYZ 599 006 M8XTT 599 009
 QSO: 7022 CW 2016-01-10 1509 G9XYZ 599 007 M7VXE 599 001
-
+```
 For purposes of finding the breaks between fields, the approach should ignore the first two characters of the "X-QSO:" line.
 
 When writing the output, the default should be to left justify data in the field and pad with spaces on the right. The field width is the maximum width of that item in all the QSO lines. For example, if I was writing callsigns, it might look like this:
