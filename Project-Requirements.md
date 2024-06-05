@@ -42,18 +42,21 @@ QSO: 7022 CW 2016-01-10 1509 G9XYZ 599 007 M7VXE 599 001
 For purposes of finding the breaks between fields, the approach should ignore the first two characters of the "X-QSO:" line.
 
 When writing the output, the default should be to left justify data in the field and pad with spaces on the right. The field width is the maximum width of that item in all the QSO lines. For example, if I was writing callsigns, it might look like this:
+```
 |N6T     |
 |W6/VE1DC|
 |N6DE    |
+```
 Once the field breaks have been determined, leading and trailing spaces should be removed before determining the maximum width.
 
 Eventually the app should account for wrapped lines. Something like this:
 
+```
 QSO: 14250 PH 2014-10-04 1600 W1AW/6       0001 SCLA NS6T         1
      ALAM
 QSO:  7233 PH 2014-10-04 1603 W1AW/6       0002 SCLA N6O          7
      CCOS
-
+```
 In later versions of cabfixer, it would be nice to have a first pass that would unwrap lines like this first.
 
 For CQP, the canonical QSO line format is shown here: http://robot.cqp.org/cqp/qso_syntax.html  The last field is an optional integer indicating the transceiver number for a multi-transceiver entrant.
